@@ -15,10 +15,10 @@ The idea behind Thunderstore CLI is to access Thunderstore's functionalities fro
 
 ## Issues with TCLI
 ### Realistic use
-In theory, users could totally use TCLI for modding their game. However, in practice, regular users won't go out of there way to use it. Most people will use a mod manager like [Gale](https://galemodmanager.com/) or [r2modman](https://r2modman.com), which handle all that logic by themselves. The only use case of TCLI I have seen is within mod publishing workflows.
+In theory, users could use TCLI for modding their game. It has the capabilities to do everything. In practice, users tend to not go out of their way to use it. Most people will use a mod manager like [Gale](https://galemodmanager.com/) or [r2modman](https://r2modman.com), which handle all that logic by themselves. The most popular use case of TCLI is inside mod publishing workflows.
 
 ### Publishing Workflow
-Although the commands for publishing are good, I dislike how it is integrated into the project. You need to create a TOML file that has a lot of unnecessary verbosity:
+Although the commands for publishing are good, how it is integrated into the project is less than desirable. To use it, you need to create a TOML file, containing unnecessary verbosity:
 ```toml
 [config]
   schemaVersion="0.0.1"
@@ -61,20 +61,20 @@ ThunderPipe is only meant for validating and publishing mods. It cannot install 
 One important feature is validating mods. It allows to verify certain aspects of a mod (e.g.: `manifest.json`, dependency strings, etc) before even publishing it.
 
 ### Cleaner Workflow
-Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [its sister project](https://github.com/WarperSan/upload-thunderstore-package) does! Developers will only need to call this action in their workflow to publish their mod.
+Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [its sister project](https://github.com/WarperSan/upload-thunderstore-package) does! Developers only need to call the action in their workflow to publish their mod.
 
-If a developer is unhappy with the provided workflow, they can simply make their own workflow with ThunderPipe's commands. `upload-thunderstore-package` is simply a stepping stone to use ThunderPipe, without requiring to learn it fully and make a workflow themselves.
+Even if a developer is unhappy with the provided workflow, they can simply make their own workflow with ThunderPipe's commands. `upload-thunderstore-package` is simply a stepping stone to use ThunderPipe, without requiring to learn it fully and make a workflow manually.
 
 ## Issues with ThunderPipe
 ### Made by Third-Party
 This project is not affiliated to the Thunderstore organization. Updates to Thunderstore could break ThunderPipe. There is also a risk to use a third-party solution. Although everything is open-sourced, malicious code could lay underneath.
 
 > [!WARNING]
-> The goal is not to make malicious code. It is simply a risk that needs to be pointed out.
+> The goal is not to make malicious code. This is simply a risk that needs to be pointed out.
 
 ### Cannot publish to multiple communities
-While presenting the project to others, this issue was brought up. TCLI does allow you to publish a mod to multiple communities at once.
+In contrary to ThunderPipe, TCLI does allow you to publish a mod to multiple communities at once.
 
-However, no concrete case where a mod *would* be published to multiple communities have been found. For most developers, this won't be an issue. They don't plan or can't publish the same mod in multiple communities.
+However, no concrete case have been found where a mod *needs* to be published to multiple communities. For most developers, this won't be an issue, as they don't plan to or can't publish the same mod in multiple communities.
 
 A quick way to solve this issue would be to call the action multiple times with different communities. This isn't ideal, but this issue is rare.
