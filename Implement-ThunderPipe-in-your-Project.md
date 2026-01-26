@@ -1,15 +1,12 @@
 This page will go over the many ways this tool could be implemented into your project.
 
-> [!NOTE]
-> The presented ways are not the only ones to use this tool.
-
 ## Using `upload-thunderstore-package`
-The most popular and simplest way is to use the `upload-thunderstore-package` action into your workflow. [This Action](https://github.com/WarperSan/upload-thunderstore-package) is the sister-project of this one. It implements the whole workflow of publishing: building, testing, validating then publishing.
+The most popular and simplest way is to use the `upload-thunderstore-package` action into your workflow. This action is the sister-project of this one. It implements the whole workflow of publishing: building, testing, validating then publishing.
 
-We suggest you take a look at it. It is very easy to use, and can be combined with other actions (for example, use MSBuild properties as the inputs).
+You can take a look at it [here](https://github.com/WarperSan/upload-thunderstore-package). It is very easy to use, and can be combined with other actions to expand the possibilities. For example, a bash script can be added before it to fetch MSBuild properties to make the inputs.
 
 ## Using a Custom Workflow
-As the provided workflow is simply a series of bash commands, you can simply create your own workflow to call the exact commands you want.
+If the provided workflow does not fill all your needs, it is possible to still use this tool in a custom workflow. All you need to do is install ThunderPipe via `dotnet tool install`. This will give you access to every command available.
 
 ## Manually using ThunderPipe
-If workflows are not your thing (they can be pretty hard), you can locally install the tool and run the commands manually. This will allow you to have full control over the inputs and outputs.
+If workflows are not your thing, you can always install the tool locally and run the commands manually. This will allow you to have full control over the inputs and outputs.
