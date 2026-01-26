@@ -17,6 +17,8 @@ The idea behind Thunderstore CLI is to access Thunderstore's functionalities fro
 ### Realistic use
 In theory, users could use TCLI for modding their game. It has the capabilities to do everything. In practice, users tend to not go out of their way to use it. Most people will use a mod manager like [Gale](https://galemodmanager.com/) or [r2modman](https://r2modman.com), which handle all that logic by themselves. The most popular use case of TCLI is inside mod publishing workflows.
 
+This creates a tool that is bloated, somewhat heavier for nothing.
+
 ### Publishing Workflow
 Although the commands for publishing are good, how it is integrated into the project is less than desirable. To use it, you need to create a TOML file, containing unnecessary verbosity:
 ```toml
@@ -54,27 +56,27 @@ Although the commands for publishing are good, how it is integrated into the pro
     lethal-company=["mods", "tweaks-and-quality-of-life", "performance", "furniture"]
 ```
 
-## How ThunderPipe improves on TCLI?
+This forces the repository to contain files and folders that are only used by TCLI.
+
+## How does ThunderPipe improve upon TCLI?
 ### Leaner tool
 ThunderPipe is only meant for validating and publishing mods. It cannot install nor initialize a project configuration. This makes it less broad than TCLI, but more advanced on the features it has.
 
-One important feature is validating mods. It allows to verify certain aspects of a mod (e.g.: `manifest.json`, dependency strings, etc) before even publishing it.
+One important feature is validating mods. This allows modders to verify certain aspects of their mod (e.g.: `manifest.json`, dependency strings, etc) before even publishing it.
 
 ### Cleaner Workflow
-Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [its sister project](https://github.com/WarperSan/upload-thunderstore-package) does! Developers only need to call the action in their workflow to publish their mod.
+Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [its sister-project](https://github.com/WarperSan/upload-thunderstore-package) does! Developers only need to call the action in their workflow to publish their mod.
 
 Even if a developer is unhappy with the provided workflow, they can simply make their own workflow with ThunderPipe's commands. `upload-thunderstore-package` is simply a stepping stone to use ThunderPipe, without requiring to learn it fully and make a workflow manually.
 
+> [!NOTE]
+> If you want more information about how to implement ThunderPipe in your project, check out [this page](https://github.com/WarperSan/ThunderPipe/wiki/Implement-ThunderPipe-in-your-Project).
+
 ## Issues with ThunderPipe
 ### Made by Third-Party
-This project is not affiliated to the Thunderstore organization. Updates to Thunderstore could break ThunderPipe. There is also a risk to use a third-party solution. Although everything is open-sourced, malicious code could lay underneath.
-
-> [!WARNING]
-> The goal is not to make malicious code. This is simply a risk that needs to be pointed out.
+This project is not affiliated to the Thunderstore organization. Updates to Thunderstore could break ThunderPipe.
 
 ### Cannot publish to multiple communities
-In contrary to ThunderPipe, TCLI does allow you to publish a mod to multiple communities at once.
+TCLI allows you to publish a single mod to multiple communities at once. ThunderPipe has not taken this behavior, since no concrete case have been found where a mod *needs* to be published to multiple communities. For most developers, this won't be an issue, as they don't plan to or can't publish the same mod in multiple communities.
 
-However, no concrete case have been found where a mod *needs* to be published to multiple communities. For most developers, this won't be an issue, as they don't plan to or can't publish the same mod in multiple communities.
-
-A quick way to solve this issue would be to call the action multiple times with different communities. This isn't ideal, but this issue is rare.
+A simple way to solve this issue would be to simply call the right commands multiple times with different communities. This is not ideal, but as the problem is quite rare, it is the only viable solution available.
