@@ -15,7 +15,7 @@ The idea behind Thunderstore CLI is to access Thunderstore's functionalities fro
 
 ## Issues with TCLI
 ### Realistic use
-In theory, users could use TCLI for modding their game. It has the capabilities to do everything. In practice, users tend to not go out of their way to use it. Most people will use a mod manager like [Gale](https://galemodmanager.com/) or [r2modman](https://r2modman.com), which handle all that logic by themselves. The most popular use case of TCLI is inside mod publishing workflows.
+In theory, users could use TCLI for modding their game. It has the capabilities to do everything. In practice, users tend to not go out of their way to use it. Most people will use a mod manager like [Gale](https://github.com/Kesomannen/gale) or [r2modman](https://github.com/ebkr/r2modmanPlus), which handle all that logic by themselves. The most popular use case of TCLI is inside mod publishing workflows.
 
 This creates a tool that is bloated, somewhat heavier for nothing.
 
