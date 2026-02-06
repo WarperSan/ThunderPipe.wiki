@@ -1,7 +1,7 @@
 This page will explain why ThunderPipe might be more favorable to developers than TCLI.
 
 > [!IMPORTANT]
-> This page has been written as of [v0.2.5](https://github.com/thunderstore-io/thunderstore-cli/releases/tag/0.2.5) of TCLI, and [v0.2.0-beta](https://github.com/WarperSan/ThunderPipe/releases/tag/0.2.0-beta) of ThunderPipe. The information could change in the future.
+> This page has been written as of [v0.2.5](https://github.com/thunderstore-io/thunderstore-cli/releases/tag/0.2.5) of TCLI, and [v1.0.0](https://github.com/WarperSan/ThunderPipe/releases/tag/1.0.0) of ThunderPipe. The information could change in the future.
 
 ## Overview
 The idea behind Thunderstore CLI is to access Thunderstore's functionalities from the command-line. This includes:
