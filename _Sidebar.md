@@ -1,7 +1,8 @@
 ## Commands
-- [Publish](Commands-Publish)
-- [Validate Package](Commands-Validate-Package)
-- [Validate Community](Commands-Validate-Community)
+- [Validation](Validation-Commands)
+- [Creation](Creation-Commands)
+- [Fetching](Fetching-Commands)
+- [Publishing](Publishing-Commands)
 
 ## Guides
 - [Workflow](Workflow)
