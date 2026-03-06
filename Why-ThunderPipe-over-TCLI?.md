@@ -65,9 +65,9 @@ ThunderPipe is only meant for validating and publishing mods. It cannot install 
 One important feature is validating mods. This allows modders to verify certain aspects of their mod (e.g.: `manifest.json`, dependency strings, etc) before even publishing it.
 
 ### Cleaner Workflow
-Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [its sister-project](https://github.com/WarperSan/upload-thunderstore-package) does! Developers only need to call the action in their workflow to publish their mod.
+Although the `ThunderPipe` project doesn't offer a workflow usable by developers, [this project](https://github.com/WarperSan/upload-thunderstore-package) does. Developers only need to call the action in their workflow to publish their mod.
 
-Even if a developer is unhappy with the provided workflow, they can simply make their own workflow with ThunderPipe's commands. `upload-thunderstore-package` is simply a stepping stone to use ThunderPipe, without requiring to learn it fully and make a workflow manually.
+Even if a developer is unhappy with the provided workflow, they can simply make their own workflow with ThunderPipe's commands. `upload-thunderstore-package` is simply a stepping stone to use ThunderPipe, without needing to learn it fully and make a workflow manually.
 
 > [!NOTE]
 > If you want more information about how to implement ThunderPipe in your project, check out [this page](https://github.com/WarperSan/ThunderPipe/wiki/Implement-ThunderPipe-in-your-Project).
@@ -77,6 +77,6 @@ Even if a developer is unhappy with the provided workflow, they can simply make 
 This project is not affiliated to the Thunderstore organization. Updates to Thunderstore could break ThunderPipe.
 
 ### Cannot publish to multiple communities
-TCLI allows you to publish a single mod to multiple communities at once. ThunderPipe has not taken this behavior, since no concrete case have been found where a mod *needs* to be published to multiple communities. For most developers, this won't be an issue, as they don't plan to or can't publish the same mod in multiple communities.
+TCLI allows you to publish a single mod to multiple communities at once. ThunderPipe has not taken this behavior. This is a deliberate design choice to keep the tool focused. For most developers, this won't be an issue, as they don't plan to or can't publish the same mod in multiple communities.
 
-A simple way to solve this issue would be to simply call the right commands multiple times with different communities. This is not ideal, but as the problem is quite rare, it is the only viable solution available.
+A simple way to solve this issue would be to simply call the right commands multiple times with different communities. Calling the action once per community keeps the workflow explicit and the tool focused.
