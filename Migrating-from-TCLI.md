@@ -1,5 +1,3 @@
-# Migrating from TCLI
-
 Migrating from TCLI to ThunderPipe is straightforward in practice, but a few things can make it feel daunting:
 
 - Your existing CD workflow already works
