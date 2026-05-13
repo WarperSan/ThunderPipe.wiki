@@ -1,22 +1,24 @@
+# Migrating from TCLI
+
 Migrating from TCLI to ThunderPipe is straightforward in practice, but a few things can make it feel daunting:
 
 - Your existing CD workflow already works
 - You may be unfamiliar with GitHub Actions workflows
-- TCLI has a familiar interface you're used to
+- ThunderPipe requires learning a new tool and workflow
 
-This page walks through how to map your existing TCLI configuration to ThunderPipe so you can migrate with minimal disruption.
+This page maps your existing TCLI configuration to ThunderPipe equivalents so you can migrate with minimal disruption.
 
 ## Minimal Migration
 
-Some may have the `.toml` workflow as a natural instinct. Removing it entirely would disrupt their workflow and slow them down. To combat this, it is possible to create an adapter to convert the `.toml` file into environment variables.
+If your workflow relies on a `.toml` file, removing it entirely may feel like too large a change. A middle ground is a small adapter step that reads the `.toml` and forwards its values as environment variables, avoiding any restructuring.
 
-Here is an example that loads a TCLI `.toml` file using `yq`:
+The following example loads a TCLI `.toml` file using `yq`:
+
 ```yaml
 - name: Load TOML
   shell: bash
   run: |
     FILE='path/to/file.toml'
-
     NAME=$(yq '.package.name' "$FILE")
     TEAM=$(yq '.publish.namespace' "$FILE")
     COMMUNITY=$(yq '.publish.communities[0]' "$FILE")
@@ -55,52 +57,72 @@ Here is an example that loads a TCLI `.toml` file using `yq`:
 > `communities[0]` only takes the first community. If you publish to multiple communities, call the action once per community.
 
 ## Complete Migration
-If you want to fully switch over to ThunderPipe, using an adapter is not the most efficient way to do it. In fact, the most efficient approach is to ditch the `.toml` file, and pull the values directly from the `.csproj`.
 
-Here is an example using `dotnet msbuild`:
+For a cleaner break, removing the need for a dedicated publishing step in your workflow by integrating the [ThunderPipe.Sdk](https://www.nuget.org/packages/ThunderPipe.Sdk) directly into your `.csproj`. This removes the `.toml` file from your project, keeps a single source of truth for package metadata, and lets packing and publishing run as part of `dotnet build`.
+
+First, add the SDK to your `.csproj`:
+
+```xml
+<Sdk Name="ThunderPipe.Sdk" Version="version.number.here" />
+```
+
+Then configure your Thunderstore properties. Most of them map directly to standard MSBuild properties you likely already have:
+
+```xml
+<PropertyGroup>
+  <!-- These may already exist in your .csproj -->
+  <Product>MyMod</Product>
+  <Version>1.0.0</Version>
+  <Description>Short description.</Description>
+  <Authors>MyTeam</Authors>
+  <RepositoryUrl>https://example.com/</RepositoryUrl>
+
+  <!-- Thunderstore-specific -->
+  <!-- Publish to multiple communities using ; as a separator -->
+  <ThunderstoreCommunities>lethal-company;repo;peak</ThunderstoreCommunities>
+
+  <!-- Global categories applied to all communities -->
+  <ThunderstoreCategories>mods;libraries</ThunderstoreCategories>
+
+  <!-- Per-community categories -->
+  <ThunderstoreCommunityCategories>
+    lethal-company=bepinex;
+    repo=client-side/server-side/items;
+    peak=faces
+  </ThunderstoreCommunityCategories>
+
+  <!-- Pack automatically after build -->
+  <RunThunderPipePackAfterBuild>true</RunThunderPipePackAfterBuild>
+
+  <!-- Publish automatically, e.g. only when triggered explicitly -->
+  <RunThunderPipePublishAfterBuild Condition="'$(PublishTS)' == 'true'">true</RunThunderPipePublishAfterBuild>
+</PropertyGroup>
+
+<!-- Files to include in the package -->
+<ItemGroup>
+  <ThunderstoreFile Include="$(TargetPath)" Destination="plugins/" />
+  <ThunderstorePackageFile Include="./README.md" />
+  <ThunderstorePackageFile Include="./icon.png" />
+</ItemGroup>
+
+<!-- Thunderstore dependencies -->
+<ItemGroup>
+  <ThunderstoreDependency Include="BepInEx-BepInExPack" Version="5.4.2305" />
+</ItemGroup>
+```
+
+To publish, pass your API token and trigger the build:
+
+```bash
+dotnet build -c Release -p:PublishTS=true -p:ThunderstoreToken=$THUNDERSTORE_API_TOKEN
+```
+
+Or in a GitHub Actions workflow:
+
 ```yaml
-- name: Load Project Properties
-  shell: bash
-  run: |
-    get-dotnet-property() {
-      local CSPROJ="path/to/file.csproj"
-      
-      for propertyName in "$@"
-      do
-        local VALUE=$(dotnet msbuild "$CSPROJ" --getProperty:"$propertyName")
-        
-        if [ -n "$VALUE" ]; then
-            echo "$VALUE"
-            return 0
-        fi
-      done
-      
-      echo ""
-    }
-
-    echo "NAME=$(get-dotnet-property 'Product')" >> $GITHUB_ENV
-    echo "TEAM=$(get-dotnet-property 'Authors')" >> $GITHUB_ENV
-    echo "DESCRIPTION=$(get-dotnet-property 'Description')" >> $GITHUB_ENV
-    echo "WEBSITE=$(get-dotnet-property 'PackageProjectUrl' 'RepositoryUrl')" >> $GITHUB_ENV
-
-- uses: WarperSan/upload-thunderstore-package@v1
-  with:
-    name: ${{ env.NAME }}
-    team: ${{ env.TEAM }}
-    community: 'community'
-    categories: |
-      category-a
-      category-b
-    description: ${{ env.DESCRIPTION }}
-    dependencies: |
-      dependency-a
-      dependency-b
-    website: ${{ env.WEBSITE }}
-    version: ${{ github.ref_name }}
-    files: |
-      ./src/bin/Release/MyMod.dll
-    token: ${{ secrets.THUNDERSTORE_API_TOKEN }}
+- name: Publish to Thunderstore
+  run: dotnet build -c Release -p:PublishTS=true -p:ThunderstoreToken=${{ secrets.THUNDERSTORE_API_TOKEN }}
 ```
 
 > [!NOTE]
-> With this example, `community`, `categories`, `dependencies` and `has-nsfw` are required to be hard-coded. To not hard-code them, you simply need to add custom properties for them and fetch them.
+> `Product`, `Version`, `Description`, `Authors`, and `RepositoryUrl` are standard MSBuild properties that the SDK reads automatically. If any of these conflict with your Thunderstore metadata, define the corresponding `Thunderstore*` property explicitly to override them.
