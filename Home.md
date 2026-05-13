@@ -8,4 +8,4 @@ If you are already using [TCLI](https://github.com/thunderstore-io/thunderstore-
 
 - [Why ThunderPipe?](https://github.com/WarperSan/ThunderPipe/wiki/ThunderPipe-vs-TCLI): How ThunderPipe compares to TCLI and when to choose it.
 - [Implement ThunderPipe](https://github.com/WarperSan/ThunderPipe/wiki/Implement-ThunderPipe-in-your-Project): How to integrate ThunderPipe into your project from scratch.
-- [Migrate from TCLI](https://github.com/WarperSan/ThunderPipe/wiki/How-to-Migrate-from-TCLI-to-ThunderPipe): How to replace TCLI with ThunderPipe in an existing workflow.
+- [Migrate from TCLI](https://github.com/WarperSan/ThunderPipe/wiki/Migrating-from-TCLI): How to replace TCLI with ThunderPipe in an existing workflow.
