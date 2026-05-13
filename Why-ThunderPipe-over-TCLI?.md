@@ -1,7 +1,5 @@
-<html><head></head><body><blockquote>
-<p>[!IMPORTANT]
-This page has been written as of <a href="https://github.com/thunderstore-io/thunderstore-cli/releases/tag/0.2.5">v0.2.5</a> of TCLI, and <a href="https://github.com/WarperSan/ThunderPipe/releases/tag/1.0.0">v1.0.0</a> of ThunderPipe. The information could change in the future.</p>
-</blockquote>
+> [!IMPORTANT]
+> This page has been written as of <a href="https://github.com/thunderstore-io/thunderstore-cli/tree/ad356c3bb167ad92766f62dc5ea89b15e1272966">v0.2.5</a> of TCLI, and <a href="https://github.com/WarperSan/ThunderPipe/tree/ee3681d1de30c2799090e427ee8810f8fa5586b7">v1.0.3</a> of ThunderPipe. The information could change in the future.
 
 ## Overview
 
@@ -11,8 +9,12 @@ This page has been written as of <a href="https://github.com/thunderstore-io/thu
 |Run modded game|:white_check_mark:|:x:|
 |Validate mod|:x:|:white_check_mark:|
 |Publish mod|:white_check_mark:|:white_check_mark:|
-|Publish to multiple communities|:white_check_mark:|:x:|
+|Publish to multiple communities|:white_check_mark:|:warning:|
+|MSBuild integration|:x:|:white_check_mark:|
 
+> - :white_check_mark: Fully Supported
+> - :warning: Supported with limitations
+> - :x: Not Supported
 
 Thunderstore CLI (TCLI) provides command-line access to Thunderstore's full feature set. This includes: installing and uninstalling mods, preparing and running a modded game, initializing project configurations, and building and publishing packages.
 
@@ -74,7 +76,9 @@ ThunderPipe is not affiliated with the [Thunderstore organization](https://githu
 - **Trust**: ThunderPipe is not validated or signed by Thunderstore. You are responsible for auditing the code you run in your workflows.
 
 ### Single Community Per Publish
-TCLI can publish a mod to multiple communities in a single command. ThunderPipe deliberately does not support this, in order to keep the tool focused. For developers targeting multiple communities, the straightforward workaround is to call the relevant command once per community. This keeps the workflow explicit and easier to audit.
+The ThunderPipe CLI deliberately publishes to one community at a time, in order to keep the tool focused. For developers targeting multiple communities, the straightforward workaround is to call the relevant command once per community. This keeps the workflow explicit and easier to audit.
+
+Developers using the MSBuild SDK are not affected by this limitation, as it can handle multiple communities per publish.
 
 ## ThunderPipe's Approach
 ### Focused Scope
@@ -85,6 +89,9 @@ A notable addition over TCLI is mod validation, which lets developers catch issu
 
 ### Cleaner Workflow Integration
 
-ThunderPipe does not ship with a ready-made workflow, but [upload-thunderstore-package](https://github.com/WarperSan/upload-thunderstore-package) provides one. Calling the action in your workflow is enough to publish a mod without needing to learn ThunderPipe's full command set.
+ThunderPipe offers two integration paths depending on your preference:
 
-Developers who want more control can build their own workflow directly with ThunderPipe's commands. `upload-thunderstore-package` is a ready-made entry point, useful to get started quickly, but not a requirement. For more detail on integrating ThunderPipe into your project, see [this page](https://github.com/WarperSan/ThunderPipe/wiki/Implement-ThunderPipe-in-your-Project).
+- **CLI / GitHub Actions**: via [upload-thunderstore-package](https://github.com/WarperSan/upload-thunderstore-package), publishing is a single action call in your workflow. Developers who want full control can also invoke ThunderPipe's commands directly.
+- **MSBuild SDK**: [ThunderPipe.Sdk](https://github.com/WarperSan/ThunderPipe/tree/master/ThunderPipe.Sdk) integrates directly into your `.csproj`. Packing and publishing can run automatically after `dotnet build`, with no separate workflow required. Most package metadata (`Name`, `Version`, `Description`, `Authors`) is inferred from existing MSBuild properties, avoiding duplication.
+
+For more detail on integrating ThunderPipe into your project, see [this page](https://github.com/WarperSan/ThunderPipe/wiki/Implement-ThunderPipe-in-your-Project).
